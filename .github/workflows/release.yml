@@ -115,6 +115,9 @@ jobs:
             build_kind: flatpak
             artifact_name: dragonfruit-linux-flatpak-x64
     runs-on: ${{ matrix.platform }}
+    permissions:
+      actions: write
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -130,7 +133,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20.20.2"
+          node-version: "22.23.1"
           cache: npm
 
       - name: Install Rust stable
@@ -149,6 +152,7 @@ jobs:
         uses: swatinem/rust-cache@v2
         with:
           workspaces: ./src-tauri -> target
+          shared-key: tauri
 
       - name: Install frontend dependencies
         run: npm ci
@@ -279,8 +283,8 @@ jobs:
 
             const darwinTgz = findOne('*.app.tar.gz');
             const darwinSig = findOne('*.app.tar.gz.sig');
-            const windowsZip = findOne('*.nsis.zip');
-            const windowsSig = findOne('*.nsis.zip.sig');
+            const windowsZip = findOne('*.exe');
+            const windowsSig = findOne('*.exe.sig');
 
             const json = {
               version,
